@@ -1,0 +1,93 @@
+package Game;
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
+public class WhiteMansion {
+    public static void main(String[] args) {
+        // Create the game window
+        JFrame frame = new JFrame("White Mansion");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(800, 600); // Set size of the game window
+
+        // Use GridBagLayout for a custom grid layout
+        frame.setLayout(new GridBagLayout());
+        GamePanel panel = new GamePanel();
+        frame.add(panel);
+
+        frame.setVisible(true); // Make the window visible
+    }
+}
+
+class GamePanel extends JPanel {
+    private BufferedImage bed1, board1, floor, floor2, stairs, poster, door, fan, table1, wall, player;
+
+    public GamePanel() {
+        try {
+            // Load images from the folder
+            bed1 = loadImage("PD_Images/bed1.png");
+            board1 = loadImage("PD_Images/board1.png");
+            floor = loadImage("PD_Images/floor.png");
+            floor2 = loadImage("PD_Images/floor2.png");
+            stairs = loadImage("PD_Images/stairs.png");
+            poster = loadImage("PD_Images/poster.png");
+            door = loadImage("PD_Images/door.png");
+            fan = loadImage("PD_Images/fan.png");
+            table1 = loadImage("PD_Images/table1.png");
+            wall = loadImage("PD_Images/wall.png");
+
+            System.out.println("Images loaded successfully."); // Debugging line
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error loading images.");
+        }
+    }
+
+    // Load images from files
+    private BufferedImage loadImage(String path) throws IOException {
+        return ImageIO.read(new File(path));
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Set the grid's dimensions: 14x11 grid
+        int gridWidth = getWidth() / 14;  // 14 tiles wide
+        int gridHeight = getHeight() / 11; // 11 tiles tall
+
+        // Add walls around the grid (border)
+        for (int i = 0; i < 14; i++) {
+            // Top wall
+            g.drawImage(wall, i * gridWidth, 0, gridWidth, gridHeight, null);
+            // Bottom wall
+            g.drawImage(wall, i * gridWidth, 10 * gridHeight, gridWidth, gridHeight, null);
+        }
+        for (int i = 0; i < 11; i++) {
+            // Left wall
+            g.drawImage(wall, 0, i * gridHeight, gridWidth, gridHeight, null);
+            // Right wall
+            g.drawImage(wall, 13 * gridWidth, i * gridHeight, gridWidth, gridHeight, null);
+        }
+
+        // Add floor inside the walls
+        for (int x = 1; x < 13; x++) {
+            for (int y = 1; y < 10; y++) {
+                g.drawImage(floor, x * gridWidth, y * gridHeight, gridWidth, gridHeight, null);
+            }
+        }
+
+        // Add the various objects at specific locations
+        g.drawImage(bed1, 1 * gridWidth, 2 * gridHeight, 2 * gridWidth, 4 * gridHeight, null);   // Bed
+        g.drawImage(board1, 6 * gridWidth, 1 * gridHeight, 3 * gridWidth, 3 * gridHeight, null);  // Board
+        g.drawImage(fan, 10 * gridWidth, 1 * gridHeight, 3 * gridWidth, 1 * gridHeight, null);    // Fan
+        g.drawImage(table1, 11 * gridWidth, 3 * gridHeight, 3 * gridWidth, 2 * gridHeight, null); // Table
+        g.drawImage(stairs, 9 * gridWidth, 6 * gridHeight, 4 * gridWidth, 4 * gridHeight, null);  // Stairs
+        g.drawImage(door, 1 * gridWidth, 7 * gridHeight, 2 * gridWidth, 3 * gridHeight, null);    // Door
+        g.drawImage(poster, 4 * gridWidth, 8 * gridHeight, 2 * gridWidth, gridHeight, null);      // Poster
+    }
+}
